@@ -1,0 +1,36 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "survey-map",
+  "title": "Survey map",
+  "description": "Three land surveys from about 1800 for Blender, drawn in brown ink and thin colour on rag paper. They are flat, rolled, curled or folded. Every place on them is invented.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/survey-map",
+  "tags": [
+    "1800s",
+    "antique",
+    "cartography",
+    "document",
+    "map",
+    "paper",
+    "survey"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  },
+  "dependencies": {
+    "build": {
+      "StoryUniverseStudio/paper-rag": "1.0.0",
+      "StoryUniverseStudio/paper-sheet": "1.0.0"
+    }
+  },
+  "release_files": {
+    "Survey map - Hero.blend": {
+      "size": 94340325,
+      "sha256": "050f3884afe638c29b615234e0696aeebcac99c7edde2e5c2b8d65cb301ffe54"
+    }
+  }
+}
