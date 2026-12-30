@@ -12,7 +12,15 @@ Three land surveys from about 1800 for Blender, drawn in brown ink and thin colo
 
 ## Quick start
 
-Append the map you want. It needs nothing else, but keep the `maps` folder beside the files, because the drawings are linked:
+The paper comes from other repositories, so those folders have to sit beside this one. This gets everything, at the right versions:
+
+```
+git clone https://github.com/StoryUniverseStudio/asset-format
+git clone https://github.com/StoryUniverseStudio/survey-map
+python3 asset-format/asset_tool.py fetch survey-map
+```
+
+Then append the map you want. Keep the `maps` folder beside the files, because the drawings are linked:
 
 | Level | File | Drawings |
 |---|---|---|
@@ -86,4 +94,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** links to the paper instead of holding a copy, so it needs those folders beside it. The shapes and settings are the same
 - **1.0.0:** first version

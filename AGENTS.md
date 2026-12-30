@@ -25,7 +25,7 @@ with bpy.data.libraries.load("Survey map - Standard.blend", link=False) as (src,
 bpy.context.scene.collection.objects.link(dst.objects[0])
 ```
 
-- **Keep the `maps` folder** beside the `.blend` files. The drawings are linked. No other repository is needed.
+- **Keep the `maps` folder** beside the `.blend` files. The drawings are linked. The folders listed under `open` in `asset.json` have to be beside this one too, because the paper is linked from them.
 - Units are metres.
 
 ## What to rely on

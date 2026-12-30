@@ -1,36 +1,70 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
   "schema": 1,
   "name": "survey-map",
   "title": "Survey map",
   "description": "Three land surveys from about 1800 for Blender, drawn in brown ink and thin colour on rag paper. They are flat, rolled, curled or folded. Every place on them is invented.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/survey-map",
-  "tags": [
-    "1800s",
-    "antique",
-    "cartography",
-    "document",
-    "map",
-    "paper",
-    "survey"
-  ],
+  "tags": ["1800s", "antique", "cartography", "document", "map", "paper", "survey"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
+  "blender": {"tested": "5.3"},
   "dependencies": {
-    "build": {
-      "StoryUniverseStudio/paper-rag": "1.0.0",
-      "StoryUniverseStudio/paper-sheet": "1.0.0"
-    }
+    "open": {"StoryUniverseStudio/paper-rag": "1.0.0", "StoryUniverseStudio/paper-sheet": "1.0.0"},
+    "build": {"StoryUniverseStudio/paper-rag": "1.0.0", "StoryUniverseStudio/paper-sheet": "1.0.0"}
   },
-  "release_files": {
-    "Survey map - Hero.blend": {
-      "size": 94340325,
-      "sha256": "050f3884afe638c29b615234e0696aeebcac99c7edde2e5c2b8d65cb301ffe54"
-    }
+  "release_files": {"Survey map - Hero.blend": {"size": 94314146, "sha256": "5c410e3f2f37a99e93efdeca0317a61722506eb7a2c295f70868970d745816dd"}},
+  "interface": {
+    "offers": [
+      {"name": "Survey map 1, flat", "kind": "object", "file": "Survey map.blend"},
+      {"name": "Survey map 1, half rolled", "kind": "object", "file": "Survey map.blend"},
+      {"name": "Survey map 2, curled", "kind": "object", "file": "Survey map.blend"},
+      {"name": "Survey map 2, rolled", "kind": "object", "file": "Survey map.blend"},
+      {"name": "Survey map 3, opened folds", "kind": "object", "file": "Survey map.blend"},
+      {"name": "Survey map 3, rolled", "kind": "object", "file": "Survey map.blend"},
+      {"name": "Survey map 1", "kind": "material", "file": "Survey map.blend", "attributes": ["back", "crease", "damp", "edge", "grime"]},
+      {"name": "Survey map 2", "kind": "material", "file": "Survey map.blend", "attributes": ["back", "crease", "damp", "edge", "grime"]},
+      {"name": "Survey map 3", "kind": "material", "file": "Survey map.blend", "attributes": ["back", "crease", "damp", "edge", "grime"]}
+    ],
+    "ready_made": [
+      {
+        "file": "Survey map - Hero.blend",
+        "level": "Hero",
+        "items": [
+          {"name": "Survey map 1, flat", "size": [0.5595, 0.4576, 0.0059]},
+          {"name": "Survey map 1, half rolled", "size": [0.3092, 0.4575, 0.0399]},
+          {"name": "Survey map 2, curled", "size": [0.5302, 0.4575, 0.073]},
+          {"name": "Survey map 2, rolled", "size": [0.0362, 0.4575, 0.0366]},
+          {"name": "Survey map 3, opened folds", "size": [0.5595, 0.4576, 0.0099]},
+          {"name": "Survey map 3, rolled", "size": [0.0303, 0.4575, 0.0306]}
+        ]
+      },
+      {
+        "file": "Survey map - Standard.blend",
+        "level": "Standard",
+        "items": [
+          {"name": "Survey map 1, flat", "size": [0.5594, 0.4574, 0.0059]},
+          {"name": "Survey map 1, half rolled", "size": [0.3088, 0.4574, 0.0397]},
+          {"name": "Survey map 2, curled", "size": [0.5302, 0.4574, 0.073]},
+          {"name": "Survey map 2, rolled", "size": [0.0359, 0.4574, 0.0366]},
+          {"name": "Survey map 3, opened folds", "size": [0.5594, 0.4574, 0.0087]},
+          {"name": "Survey map 3, rolled", "size": [0.0301, 0.4574, 0.0306]}
+        ]
+      },
+      {
+        "file": "Survey map - Background.blend",
+        "level": "Background",
+        "items": [
+          {"name": "Survey map 1, flat", "size": [0.559, 0.457, 0.0059]},
+          {"name": "Survey map 1, half rolled", "size": [0.309, 0.457, 0.0398]},
+          {"name": "Survey map 2, curled", "size": [0.5299, 0.457, 0.0729]},
+          {"name": "Survey map 2, rolled", "size": [0.0358, 0.457, 0.036]},
+          {"name": "Survey map 3, opened folds", "size": [0.559, 0.457, 0.0075]},
+          {"name": "Survey map 3, rolled", "size": [0.0297, 0.457, 0.0305]}
+        ]
+      }
+    ]
   }
 }

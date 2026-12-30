@@ -22,7 +22,7 @@ READY_MADE = [   # name, which map, settings of the paper
 
 
 def groups(repo, file, names):
-    with bpy.data.libraries.load(os.path.join(BESIDE, repo, file + '.blend'), link=False) as (a, b): b.node_groups = list(names)
+    with bpy.data.libraries.load(os.path.join(BESIDE, repo, file + '.blend'), link=True) as (a, b): b.node_groups = list(names)
     return b.node_groups
 
 
@@ -43,9 +43,9 @@ def material(n, size, paper, ink):
 
 def scene(size):
     bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.unit_settings.system = 'METRIC'; s.unit_settings.length_unit = 'MILLIMETERS'
-    shape, = groups('paper-sheet', 'Paper sheet', ['Paper sheet']); paper, ink = groups('paper-rag', 'Rag paper', ['Rag paper', 'Ink on paper']); [x.asset_clear() for x in (shape, paper, ink)]; mats = {n: material(n, size, paper, ink) for n in AGE}
+    shape, = groups('paper-sheet', 'Paper sheet', ['Paper sheet']); paper, ink = groups('paper-rag', 'Rag paper', ['Rag paper', 'Ink on paper']); mats = {n: material(n, size, paper, ink) for n in AGE}
     for m in list(bpy.data.materials):
-        if m not in mats.values(): bpy.data.materials.remove(m)
+        if m not in mats.values() and not m.library: bpy.data.materials.remove(m)
     return s, shape, mats
 
 
@@ -68,5 +68,5 @@ for level in ('', *LEVELS):
             if (np.bincount(use, minlength=len(me.edges)) != 2).any(): sys.exit(f'{name} has gaps')
             print('BAKED', level, name, len(me.polygons), 'faces', [round(v * 1000, 1) for v in o.dimensions], 'mm', 'INVALID' if me.validate() else 'ok')
         o.location = (0, y, 0); y += max(o.dimensions.y, .3) + .04; o.asset_mark()
-    if level: bpy.data.node_groups.remove(shape)
+    if level: bpy.data.orphans_purge(do_recursive=True); [bpy.data.libraries.remove(x) for x in list(bpy.data.libraries) if not x.users_id]
     save(f' - {level}' if level else '')
