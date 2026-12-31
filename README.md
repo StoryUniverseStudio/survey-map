@@ -20,13 +20,13 @@ git clone https://github.com/StoryUniverseStudio/survey-map
 python3 asset-format/asset_tool.py fetch survey-map
 ```
 
-Then append the map you want. Keep the `maps` folder beside the files, because the drawings are linked:
+Then append the map you want from `Survey map.blend`. Keep the `maps` folder beside the files, because the drawings are linked:
 
-| Level | File | Drawings |
+| File | Drawings | For |
 |---|---|---|
-| Hero | `Survey map - Hero.blend` | 16K |
-| Standard | `Survey map - Standard.blend` | 4K |
-| Background | `Survey map - Background.blend` | 1K |
+| `Survey map.blend` | 16K | Close-ups. It also has six sheets of paper, ready to append |
+| `Survey map - 4K.blend` | 4K | Normal shots. Only the materials |
+| `Survey map - 1K.blend` | 1K | Backgrounds. Only the materials |
 
 | Map | Shape |
 |---|---|
@@ -34,7 +34,7 @@ Then append the map you want. Keep the `maps` folder beside the files, because t
 | **Survey map 2** | Curled, or rolled |
 | **Survey map 3** | Opened folds, or rolled |
 
-`Survey map.blend` is the adjustable one. Its modifier is [Paper sheet](https://github.com/StoryUniverseStudio/paper-sheet), so it can be rolled, curled and folded in other ways.
+Each sheet is adjustable. Its modifier is [Paper sheet](https://github.com/StoryUniverseStudio/paper-sheet), so it can be rolled, curled and folded in other ways.
 
 Made and tested in Blender 5.3. Older versions haven't been tested.
 
@@ -46,24 +46,13 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 
 ## Drawing your own
 
-`python3 source/draw_map.py` draws every map again. It needs [Pillow](https://python-pillow.org/). Names, rivers and hills are near the end of that file, and the handwriting is in `source/pen.py`. Then run the Blender script below.
+`draw_map.py` in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring) draws every map again. It needs [Pillow](https://python-pillow.org/). Names, rivers and hills are near the end of that file, and the handwriting is in `pen.py`. Then run `build.py` there.
 
 **How accurate it is:** maps 1 and 2 number their sections back and forth, as American surveys did from 1796. Map 3 uses the older way, from 1785. Two inches to a mile is an estimate, because no source for the scale was found.
 
-## Getting the big files
+## Changing the design
 
-`Survey map - Hero.blend` (94 MB) is attached to the [release](https://github.com/StoryUniverseStudio/survey-map/releases), and doesn't come with a clone. Either:
-
-- **Use the tool:** put [Asset format](https://github.com/StoryUniverseStudio/asset-format) beside this folder and run `python3 asset-format/asset_tool.py fetch survey-map`. It downloads the file and checks it.
-- **Or by hand:** download from the release, change the dots in the name back to spaces (`Survey map - Hero.blend`), and put it in this folder.
-
-## Rebuilding it
-
-`python3 asset-format/asset_tool.py fetch survey-map --build` gets everything needed, using [Asset format](https://github.com/StoryUniverseStudio/asset-format). Then, from this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -94,5 +83,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.2.1:** the Blender files are cleaned of leftover data. Nothing looks different
+- **1.2.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The main file now has the 16K drawings, and the 4K and 1K ones have a file each. The shapes are the same
 - **1.1.0:** links to the paper instead of holding a copy, so it needs those folders beside it. The shapes and settings are the same
 - **1.0.0:** first version
